@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Night 3 Recap</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Bowlby+One&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Yellowtail&display=swap">
+<style>
+/* Concept: same visitor-center brochure as Nights 1 and 2. Night 3 adds a two-scene switch (Jerusalem and Antioch) and a stepper through Paul's argument in 2:15-21. */
+:root{
+  --bg:#F3EAD2; --card:#FBF5E4; --ink:#1F1A14; --muted:#5C533F; --edge:#D8C79B; --soft:#F2DDBE;
+  --orange:#B2440D; --extrude:#E2551A; --teal:#1F6A8E; --teal-deep:#14475F; --olive:#5C6A1E; --on:#FFF6E2;
+  --good:#2F6B2F; --good-bg:#DDEBCB; --bad:#9A2A12; --bad-bg:#F6D8CC; --shadow:rgba(60,38,10,.22);
+  --fd:'Bowlby One',Impact,'Arial Black',sans-serif; --fs:'Yellowtail','Brush Script MT',cursive;
+  --fb:'Source Serif 4',Georgia,'Times New Roman',serif; --fl:'Barlow Condensed','Arial Narrow',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1A1F; --card:#17262D; --ink:#F1E6C6; --muted:#B4BDB3; --edge:#33474F; --soft:#2A3A38;
+    --orange:#E57A3A; --extrude:#7A2E0C; --teal:#5FB3D6; --teal-deep:#9ED4EA; --olive:#B7C46A; --on:#1A120A;
+    --good:#A9D98F; --good-bg:#223A22; --bad:#F2A58F; --bad-bg:#3E211A; --shadow:rgba(0,0,0,.5); color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:17px;line-height:1.6;margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a{color:var(--teal)}
+h1{font-family:var(--fd);font-weight:400;font-size:clamp(1.9rem,7vw,2.9rem);line-height:1.08;text-shadow:3px 3px 0 var(--extrude);text-wrap:balance;margin:4px 0 6px}
+.idea{margin-top:20px;background:var(--card);border-left:6px solid var(--orange);padding:14px 18px;border-radius:0 8px 8px 0;box-shadow:0 3px 8px var(--shadow)}
+.idea b{display:block;font:600 .9rem var(--fl);letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.idea p{font-size:1.15rem;margin-top:2px}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 4px}
+nav.jump a{font:600 .95rem var(--fl);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--teal-deep);border:2px solid var(--teal);border-radius:99px;padding:4px 14px}
+nav.jump a:hover{background:var(--soft)}
+section{margin-top:44px}
+.sec-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+h2{font-family:var(--fd);font-weight:400;font-size:clamp(1.3rem,4.6vw,1.75rem);line-height:1.15;text-wrap:balance}
+.tap{font-family:var(--fs);font-size:1.35rem;color:var(--orange)}
+.lead{color:var(--muted);margin-bottom:14px}
+
+.banner>img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 4px 12px var(--shadow)}
+.titlerow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px}
+.titlerow h1{margin:0;flex:1;min-width:0}
+.patch{width:92px;height:92px;flex:none;filter:drop-shadow(0 2px 4px var(--shadow));animation:stitch .9s cubic-bezier(.2,1.4,.4,1) .2s both}
+@keyframes stitch{0%{opacity:0;transform:scale(.4) rotate(-14deg)}100%{opacity:1;transform:none}}
+
+/* Markers */
+.mk{background:var(--card);border:2px solid var(--edge);border-radius:10px;margin-top:12px;overflow:hidden;box-shadow:0 2px 6px var(--shadow)}
+.mk>button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;cursor:pointer}
+.mk>button:focus-visible{outline:3px solid var(--orange);outline-offset:-3px}
+.num{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:var(--on);font-family:var(--fd);font-size:1.25rem;border:3px double var(--on);box-shadow:0 0 0 2px var(--orange)}
+.num.th{background:var(--teal-deep);box-shadow:0 0 0 2px var(--teal-deep);font-size:1.1rem}
+.mk .t{flex:1;min-width:0}
+.mk .t small{display:block;font:600 .8rem var(--fl);letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.mk .t strong{display:block;font-family:var(--fd);font-weight:400;font-size:1.12rem;line-height:1.2}
+.mk .chev{flex:none;transition:transform .3s;font-size:1.3rem;color:var(--teal)}
+.mk.open .chev{transform:rotate(180deg)}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.mk.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.body .in{padding:0 18px 18px;display:grid;gap:12px}
+.body ul{padding-left:1.15rem;display:grid;gap:6px}
+.body li::marker{color:var(--orange)}
+.vs{font-style:italic;border-left:4px solid var(--teal);padding:2px 0 2px 14px}
+.vs cite{display:block;font:600 .85rem var(--fl);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--muted);margin-top:2px}
+.think{background:var(--soft);border-radius:8px;padding:10px 14px}
+.think b{font:600 .85rem var(--fl);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);display:block}
+.btn{display:inline-block;font:600 1rem var(--fl);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--on);background:var(--teal-deep);border:0;border-radius:4px;padding:8px 16px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:transparent;color:var(--teal-deep);border:2px solid var(--teal)}
+.also{font-size:.92rem;color:var(--muted)}
+
+/* Two scenes */
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.swb{flex:1 1 200px;font-family:var(--fd);font-size:1rem;border:2px solid var(--teal);background:var(--card);color:var(--teal-deep);border-radius:8px;padding:10px 8px;text-align:center;line-height:1.2}
+.swb small{display:block;font:600 .8rem var(--fl);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.swb[aria-pressed="true"]{background:var(--teal-deep);color:var(--on);border-color:var(--teal-deep)}
+.swb[aria-pressed="true"] small{color:inherit;opacity:.85}
+.scene{margin-top:12px;background:var(--card);border:2px dashed var(--edge);border-radius:10px;padding:14px 16px;min-height:9rem}
+.scene .subj{font-family:var(--fd);font-size:1.4rem;color:var(--orange);line-height:1.1;margin:0 0 10px}
+.scene dl{margin:0;display:grid;gap:8px}
+.scene .row{display:grid;grid-template-columns:7.5rem 1fr;gap:10px;animation:rise .4s ease both}
+.scene dt{font:600 .9rem var(--fl);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.scene dd{margin:0}
+.scene .row.key dd{font-weight:600;color:var(--teal-deep)}
+.seen{font:600 .9rem var(--fl);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.seen.done{color:var(--good)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:480px){.scene .row{grid-template-columns:1fr;gap:0}}
+
+/* Argument stepper */
+.dots{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.dot{all:unset;box-sizing:border-box;height:14px;border-radius:99px;background:var(--edge);cursor:pointer;transition:background .3s}
+.dot.on{background:var(--orange)}
+.dot:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.panel{background:var(--card);border:2px solid var(--edge);border-radius:10px;padding:14px 16px;margin-top:12px;display:grid;gap:8px;animation:rise .4s ease both}
+.panel .q{font-family:var(--fd);font-size:1.15rem;line-height:1.25;color:var(--orange)}
+.panel .meta{font:600 .9rem var(--fl);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.panel .pt{background:var(--soft);border-radius:8px;padding:8px 12px}
+.panel .pt b{font:600 .85rem var(--fl);letter-spacing:.16em;text-transform:uppercase;color:var(--teal-deep);display:block}
+.stepnav{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:10px}
+.stepnav span{font:600 .9rem var(--fl);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Flip cards */
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:6px}
+.flip{all:unset;box-sizing:border-box;display:block;perspective:900px;cursor:pointer;min-height:270px;border-radius:12px}
+.flip:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.fi{display:block;position:relative;width:100%;height:100%;min-height:270px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.2,.4,1)}
+.flip[aria-pressed="true"] .fi{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;padding:16px;display:grid;align-content:center;justify-items:center;text-align:center;gap:6px;box-shadow:0 3px 8px var(--shadow)}
+.front{background:linear-gradient(150deg,var(--teal-deep),#0e3447);color:#FFF6E2;border:3px double #FFF6E2;outline:2px solid var(--teal-deep)}
+.front .gr{font-size:2rem;line-height:1.1;font-family:var(--fb);font-weight:600}
+.front .tr{font:600 .95rem var(--fl);letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.front .hint{font-family:var(--fs);font-size:1.25rem;color:#F2C48D;margin-top:8px}
+.back{transform:rotateY(180deg);background:var(--card);border:2px solid var(--edge);text-align:left;justify-items:start;align-content:start;font-size:1rem}
+.back h3{font-family:var(--fd);font-weight:400;font-size:1rem;color:var(--orange)}
+.back .ref{font:600 .85rem var(--fl);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Take it home */
+.home{background:var(--card);border:2px solid var(--edge);border-radius:10px;padding:16px;display:grid;gap:12px;box-shadow:0 2px 6px var(--shadow)}
+.todo{display:flex;gap:12px;align-items:flex-start;text-align:left;border:0;background:none;padding:2px 0;width:100%}
+.box{flex:none;width:26px;height:26px;border:3px solid var(--teal);border-radius:6px;display:grid;place-items:center;font-size:1rem;line-height:1;color:transparent;margin-top:2px;transition:background .2s}
+.todo[aria-pressed="true"] .box{background:var(--teal-deep);color:var(--on);border-color:var(--teal-deep)}
+.todo[aria-pressed="true"] span:last-child{text-decoration:line-through;opacity:.7}
+
+.next{margin-top:20px;border-top:3px dashed var(--edge);padding-top:16px;color:var(--muted)}
+.next b{color:var(--ink)}
+footer{margin-top:40px;font-size:.88rem;color:var(--muted);display:grid;gap:6px}
+@media (prefers-reduced-motion:reduce){.patch{animation:none}.body,.fi,.chev,.dot{transition:none}.scene .row,.panel{animation:none}}
+</style>
+<style>html{color-scheme:light}img{max-width:100%}[hidden]{display:none!important}body{margin:0}</style>
+</head><body>
+
+<main class="wrap">
+  <header class="banner">
+    <img src="banner.jpg" width="1400" height="787" alt="Vintage postcard reading Greetings from Galatia, with mountains inside the letters and ancient stone ruins in the foreground">
+    <div class="titlerow">
+      <h1>Night 3: Justified by Faith, Crucified with Christ</h1>
+      <img class="patch" src="patch-3.webp" width="400" height="400" alt="Night 3 patch: Overlook" title="Patch 3: Overlook" onerror="this.hidden=true">
+    </div>
+  </header>
+  <div class="intro">
+    <div class="idea"><b>Big idea</b><p>We are declared right with God by faith in Christ alone, not by works of the law, and that gospel shapes how we live and who we welcome to the table.</p></div>
+    <nav class="jump" aria-label="Sections">
+      <a href="#markers">Markers</a><a href="#scenes">Two scenes</a><a href="#argument">Paul's argument</a><a href="#words">Key words</a><a href="#home">Take it home</a>
+    </nav>
+  </div>
+
+  <section id="markers">
+    <div class="sec-h"><h2>Galatians 2, marker by marker</h2><span class="tap">tap to open</span></div>
+    <p class="lead">We read the whole chapter together, then slowed down at four places. Open the ones you want to revisit.</p>
+    <div id="mklist"></div>
+  </section>
+
+  <section id="scenes">
+    <div class="sec-h"><h2>Two scenes, one gospel</h2><span class="tap">tap both sides</span></div>
+    <p class="lead">Paul tells two stories back to back. Compare them and see what stays the same.</p>
+    <div class="sw" id="sw"></div>
+    <div class="scene" id="scene"><p style="color:var(--muted);margin:0">Choose a scene to see it laid out.</p></div>
+    <div class="seen" id="sseen"></div>
+  </section>
+
+  <section id="argument">
+    <div class="sec-h"><h2>Paul's argument, step by step</h2><span class="tap">step through</span></div>
+    <p class="lead">Galatians 2:15-21 is the center of the whole letter. Walk through it one move at a time.</p>
+    <div class="dots" id="dots"></div>
+    <div class="panel" id="tpanel" aria-live="polite"></div>
+    <div class="stepnav"><button class="btn ghost" id="tprev" type="button">← Back</button><span id="tcount"></span><button class="btn" id="tnext" type="button">Next →</button></div>
+  </section>
+
+  <section id="words">
+    <div class="sec-h"><h2>Four words that matter</h2><span class="tap">tap to flip</span></div>
+    <p class="lead">Words from the original Greek of Galatians 2 that carry a lot of weight.</p>
+    <div class="flips" id="flips"></div>
+  </section>
+
+  <section id="home">
+    <div class="sec-h"><h2>Take it home</h2></div>
+    <div class="home">
+      <button class="todo" type="button" aria-pressed="false" data-k="t1"><span class="box" aria-hidden="true">✓</span><span>Memorize Galatians 2:20. Say it once each morning this week, putting weight on the words “me” and “for me.”</span></button>
+      <button class="todo" type="button" aria-pressed="false" data-k="t2"><span class="box" aria-hidden="true">✓</span><span>Take one person to the table. Share a meal or a coffee with someone who might feel like an outsider, and let the gospel set the seating chart.</span></button>
+      <button class="todo" type="button" aria-pressed="false" data-k="t3"><span class="box" aria-hidden="true">✓</span><span>Remember the poor. Pick one concrete way to give or serve before Christmas, as a response to grace rather than a way to earn it.</span></button>
+      <button class="todo" type="button" aria-pressed="false" data-k="t4"><span class="box" aria-hidden="true">✓</span><span>Read Galatians 3:1-14 twice, and notice how often Abraham's name comes up.</span></button>
+    </div>
+    <div class="next"><b>Next up: Night 4.</b> Galatians 3:1-14. Paul asks, “Who has bewitched you?” and turns to Abraham, who believed God and was counted righteous.</div>
+  </section>
+
+  <footer>
+    <div><a href="index.html">← Back to the Study Companion</a> · <a href="night-1.html">Night 1 recap</a> · <a href="night-2.html">Night 2 recap</a> · <a href="paul-journey.html">Paul's First Journey map</a></div>
+    <div>Scripture quotations are from the ESV® Bible (The Holy Bible, English Standard Version®), © 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function store(k,v){try{if(v===undefined)return localStorage.getItem("gal3-"+k);localStorage.setItem("gal3-"+k,v)}catch(e){return null}}
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!==undefined)e.innerHTML=h;return e}
+  function replay(e){e.style.animation="none";void e.offsetWidth;e.style.animation=""}
+
+  /* ---------- markers ---------- */
+  var MK=[
+   {n:"O",lab:"Overlook",t:"Reading the whole chapter",bul:[
+     "<b>The shape of the chapter:</b> two stories and a summary. Jerusalem (2:1-10), where the gospel is defended against false brothers. Antioch (2:11-14), where it is defended against an apostle's inconsistency. Then the gospel itself, stated (2:15-21).",
+     "<b>Repeated words.</b> “The truth of the gospel” appears once in each story (2:5, 14). “Force” (2:3, 14) ties the scenes together. “Justify” and “faith” fill 2:16.",
+     "<b>Why an overlook.</b> Chapters 1 and 2 have been Paul's story. In 2:15-21 the view opens onto the whole letter: chapters 3 and 4 explain this paragraph, and chapters 5 and 6 live it out."],
+     think:"What phrases show up in both the Jerusalem story and the Antioch story?"},
+   {n:1,t:"The gospel tested in Jerusalem",ref:"2:1-10",bul:[
+     "Paul brought <b>Titus</b>, an uncircumcised Greek believer, as a living test case. The apostles did not force him to be circumcised, which showed Gentiles are accepted by faith alone.",
+     "“False brothers” slipped in to spy on the believers' freedom. Paul did not yield “even for a moment” so the gospel would be preserved for the Galatians, years before they ever heard it.",
+     "The Jerusalem leaders <b>added nothing</b> to Paul's gospel. They gave him the right hand of fellowship and asked one thing: remember the poor. Whether this is the famine visit (Acts 11) or the Council (Acts 15), the point is the same.",
+     "<b>Deuteronomy bridge:</b> “God shows no partiality” echoes Deuteronomy 10:17, and “remember the poor” echoes Deuteronomy 15:7-11."],
+     verse:{q:"“…to them we did not yield in submission even for a moment, so that the truth of the gospel might be preserved for you.”",r:"Galatians 2:5 (ESV)"},
+     think:"How could adding a religious requirement to faith in Christ become a form of slavery?",also:"Acts 11:27-30; Acts 15:1-21; Acts 16:1-3; 2 Corinthians 8:1-9"},
+   {n:2,t:"Out of step at Antioch",ref:"2:11-14",bul:[
+     "Peter had been eating with Gentile believers. When men came from James, he drew back and separated himself, <b>fearing the circumcision party</b>.",
+     "Table fellowship meant acceptance. By leaving the table, Peter told Gentile believers they were second-class unless they lived like Jews, even though he never said so in words.",
+     "Peter knew better. God had shown him the vision in Acts 10 and he had defended Gentile inclusion in Acts 11. <b>Hypocrisy spreads:</b> the other Jewish believers followed, and even Barnabas was led astray.",
+     "Paul says their conduct was “not in step with the truth of the gospel.” Right belief has to produce a straight walk."],
+     verse:{q:"“…how can you force the Gentiles to live like Jews?”",r:"Galatians 2:14 (ESV)"},
+     think:"Where are you most tempted to adjust your convictions to fit the room you are in? Who are the “Gentiles” at our table?",also:"Acts 10:9-35; Acts 15:6-11; Mark 2:15-17; Proverbs 29:25"},
+   {n:3,t:"Justified by faith",ref:"2:15-16",bul:[
+     "“Justified” is a courtroom word. It means declared righteous, a verdict of acquittal, not gradually made better.",
+     "Paul says “not by works of the law” three times in one verse. Even Jews by birth, with every religious advantage, came to God the same way Gentiles do: by faith in Christ.",
+     "Faith is not a new work. It does not earn justification. It <b>receives</b> it, the way an empty hand receives a gift.",
+     "<b>Deuteronomy bridge:</b> Deuteronomy 25:1 speaks of judges acquitting the innocent. The scandal of the gospel is that God acquits the guilty, justly, because Christ bore our condemnation (3:13)."],
+     verse:{q:"“…a person is not justified by works of the law but through faith in Jesus Christ…”",r:"Galatians 2:16 (ESV)"},
+     think:"How is being declared righteous different from becoming a better person? What are the “works of the law” we lean on today?",also:"Romans 3:21-28; Romans 4:1-8; Philippians 3:7-9; Psalm 143:1-2"},
+   {n:4,t:"Crucified with Christ",ref:"2:17-21",bul:[
+     "Peter had torn down the wall between Jew and Gentile by eating with Gentiles. Withdrawing meant <b>rebuilding</b> it. Going back to the law as the basis for belonging is the real transgression.",
+     "Paul died to the law as his savior. The law pronounced the sentence, and in Christ the sentence was carried out. This leads to <b>living to God</b>, not to lawlessness.",
+     "“Crucified with Christ” describes union: what happened to him counts as happening to us. Paul does not lose himself. He loses the old “I” that was trying to earn standing with God.",
+     "If righteousness came through the law, “Christ died for no purpose.” Adding law to grace does not supplement grace. It cancels it."],
+     verse:{q:"“I have been crucified with Christ. It is no longer I who live, but Christ who lives in me. And the life I now live in the flesh I live by faith in the Son of God, who loved me and gave himself for me.”",r:"Galatians 2:20 (ESV)"},
+     think:"If you really lived as someone already declared righteous and loved in Christ, what would change this week in how you handle failure, criticism, or the fear of what people think?",also:"Romans 6:1-11; Romans 7:1-6; 2 Corinthians 5:14-17; Colossians 3:1-4"}
+  ];
+  var list=$("mklist");
+  MK.forEach(function(m){
+    var card=el("div","mk"),id="mk"+m.n;
+    var lab=m.lab||("Marker "+m.n+(m.ref?" · "+m.ref:""));
+    var b=el("button",null,'<span class="num'+(m.lab?' th':'')+'" aria-hidden="true">'+m.n+'</span><span class="t"><small>'+lab+'</small><strong>'+m.t+'</strong></span><span class="chev" aria-hidden="true">⌄</span>');
+    b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls",id);
+    var body=el("div","body");body.id=id;body.setAttribute("role","region");
+    var inn=el("div","in");
+    inn.appendChild(el("ul",null,m.bul.map(function(x){return "<li>"+x+"</li>"}).join("")));
+    if(m.verse)inn.appendChild(el("blockquote","vs",m.verse.q+"<cite>"+m.verse.r+"</cite>"));
+    inn.appendChild(el("div","think","<b>Think about it</b>"+m.think));
+    if(m.also)inn.appendChild(el("p","also","<b>Also read:</b> "+m.also));
+    var wrap=el("div");wrap.appendChild(inn);body.appendChild(wrap);
+    b.addEventListener("click",function(){var o=card.classList.toggle("open");b.setAttribute("aria-expanded",o)});
+    card.appendChild(b);card.appendChild(body);list.appendChild(card);
+  });
+
+  /* ---------- two scenes ---------- */
+  var SC=[
+   {k:"Jerusalem",c:"Galatians 2:1-10",subj:"Jerusalem",rows:[
+     ["Where","The mother church, among Jewish believers"],
+     ["The pressure","False brothers demand circumcision"],
+     ["The question","Must Gentiles be circumcised to be saved?"],
+     ["Peter","Agrees with Paul and gives the right hand of fellowship"],
+     ["Paul","Stands with Peter"],
+     ["At stake","“The truth of the gospel” (2:5)",1]]},
+   {k:"Antioch",c:"Galatians 2:11-14",subj:"Antioch",rows:[
+     ["Where","A mixed church in a Gentile city, where believers were first called Christians (Acts 11:26)"],
+     ["The pressure","Men from James arrive, and Jewish believers stop eating with Gentiles"],
+     ["The question","Can Jewish and Gentile believers share one table?"],
+     ["Peter","Withdraws from the Gentiles out of fear"],
+     ["Paul","Stands against Peter"],
+     ["At stake","“The truth of the gospel” (2:14)",1]]}
+  ];
+  var sw=$("sw"),sseen={};
+  SC.forEach(function(s,i){
+    var b=el("button","swb",s.k+"<small>"+s.c+"</small>");b.type="button";b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){
+      [].forEach.call(sw.children,function(x){x.setAttribute("aria-pressed","false")});b.setAttribute("aria-pressed","true");
+      $("scene").innerHTML='<div class="subj">'+s.subj+'</div><dl>'+s.rows.map(function(r,j){
+        return '<div class="row'+(r[2]?' key':'')+'" style="animation-delay:'+(j*.07)+'s"><dt>'+r[0]+'</dt><dd>'+r[1]+'</dd></div>';
+      }).join("")+'</dl>';
+      sseen[i]=1;
+      var both=Object.keys(sseen).length===2,n=$("sseen");
+      n.className="seen"+(both?" done":"");
+      n.textContent=both?"Same stake in both scenes: the truth of the gospel. Paul's loyalty is to the gospel, not to people or position.":"Now tap the other scene.";
+    });
+    sw.appendChild(b);
+  });
+
+  /* ---------- argument stepper ---------- */
+  var TL=[
+   {t:"Start from Peter's side",g:"Galatians 2:15",x:"“We ourselves are Jews by birth and not Gentile sinners.” Paul begins with the insiders, people with every religious advantage.",pt:"If anyone could be right with God by pedigree, it would be them."},
+   {t:"The verdict",g:"Galatians 2:16",x:"No one is justified by works of the law but through faith in Jesus Christ. Paul says “not by works of the law” three times in one verse.",pt:"Nothing we do qualifies us. Faith receives what Christ gives."},
+   {t:"The objection",g:"Galatians 2:17",x:"If believers set the law aside to be justified in Christ, does that make Christ a servant of sin? Paul answers with his strongest denial: “Certainly not!”",pt:"Grace does not make Christ an agent of sin. The same objection and answer appear in Romans 6:1-2."},
+   {t:"The real sin",g:"Galatians 2:18",x:"“If I rebuild what I tore down.” Peter tore down the wall between Jew and Gentile at the table, then rebuilt it by withdrawing.",pt:"Going back to the law as the basis for belonging is the real transgression."},
+   {t:"Died and alive",g:"Galatians 2:19-20",x:"Through the law Paul died to the law. He has been crucified with Christ, and Christ now lives in him. He lives by faith in the Son of God, who loved him and gave himself for him.",pt:"The old self that tried to earn God's favor died. The new life is real and ordinary, lived by faith."},
+   {t:"Everything or nothing",g:"Galatians 2:21",x:"“I do not nullify the grace of God, for if righteousness were through the law, then Christ died for no purpose.”",pt:"If we could save ourselves, the cross was unnecessary. Since we cannot, it means everything."}
+  ];
+  var dots=$("dots"),ti=0;
+  TL.forEach(function(s,i){var d=el("button","dot");d.type="button";d.setAttribute("aria-label","Step "+(i+1)+": "+s.t);d.addEventListener("click",function(){step(i)});dots.appendChild(d)});
+  function step(i){
+    ti=i;var s=TL[i],p=$("tpanel");
+    [].forEach.call(dots.children,function(d,j){d.classList.toggle("on",j<=i);d.setAttribute("aria-current",j===i?"step":"false")});
+    replay(p);
+    p.innerHTML='<div class="q">'+s.t+'</div><div class="meta">'+s.g+'</div><p>'+s.x+'</p><div class="pt"><b>What Paul wants them to see</b>'+s.pt+'</div>';
+    $("tcount").textContent="Step "+(i+1)+" of "+TL.length;
+    $("tprev").disabled=i===0;$("tnext").disabled=i===TL.length-1;
+  }
+  $("tprev").addEventListener("click",function(){if(ti>0)step(ti-1)});
+  $("tnext").addEventListener("click",function(){if(ti<TL.length-1)step(ti+1)});
+  step(0);
+
+  /* ---------- flip cards ---------- */
+  var WD=[
+   {gr:"ἀναγκάζω",tr:"anankazō",en:"“to force”",ref:"Galatians 2:3, 14",h:"To compel, to press",b:"Titus was not forced to be circumcised in Jerusalem. In Antioch, Peter's withdrawal pressed Gentiles to choose between Jewish ways and the table. Peter did by pressure what the false brothers could not do by argument."},
+   {gr:"ὀρθοποδέω",tr:"orthopodeō",en:"“to be in step”",ref:"Galatians 2:14",h:"To walk straight",b:"Used only here in the New Testament: ortho- (straight) plus pous (foot). Right belief has to produce a straight walk. Paul treats a seating chart as a gospel issue."},
+   {gr:"δικαιόω",tr:"dikaioō",en:"“to justify”",ref:"Galatians 2:16-17",h:"To declare righteous",b:"A courtroom word: a verdict of acquittal, not a gradual improvement. The same word is used for judges acquitting in the Greek of Deuteronomy 25:1. God declares the guilty righteous because Christ bore their condemnation."},
+   {gr:"συνεσταύρωμαι",tr:"synestaurōmai",en:"“I have been crucified with”",ref:"Galatians 2:19",h:"Crucified together with",b:"A completed action with ongoing results: I was crucified with Christ, and that remains true. This is union with Christ. What happened to him counts as having happened to us."}
+  ];
+  var fl=$("flips");
+  WD.forEach(function(w){
+    var b=el("button","flip");b.type="button";b.setAttribute("aria-pressed","false");b.setAttribute("aria-label",w.tr+", "+w.en+". Flip for the meaning.");
+    b.innerHTML='<span class="fi"><span class="face front"><span class="gr" lang="grc">'+w.gr+'</span><span class="tr">'+w.tr+'</span><span class="tr">'+w.en+'</span><span class="hint">tap to flip</span></span><span class="face back"><span class="ref">'+w.ref+'</span><h3>'+w.h+'</h3><span>'+w.b+'</span></span></span>';
+    b.addEventListener("click",function(){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true")});
+    fl.appendChild(b);
+  });
+
+  /* ---------- take it home ---------- */
+  [].forEach.call(document.querySelectorAll(".todo"),function(b){
+    var k="todo-"+b.getAttribute("data-k");if(store(k)==="1")b.setAttribute("aria-pressed","true");
+    b.addEventListener("click",function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);store(k,on?"1":"0")});
+  });
+})();
+</script>
+</body></html>
